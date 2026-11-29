@@ -114,8 +114,8 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(realEstateSchema) }}
       />
-      {/* Hero Project — mt-20 để tránh header fixed đè lên */}
-      <div className="relative h-[60vh] w-full mt-20">
+      {/* Hero Project — chừa 5rem cho header fixed, ảnh phủ phần viewport còn lại */}
+      <div className="relative mt-20 h-[calc(100svh-5rem)] w-full">
         <Image
           src={project.main_image_url}
           alt={project.name}
