@@ -18,6 +18,8 @@ export default function FloatingContact() {
   const [phoneModal, setPhoneModal] = useState(false)
   const [projectName, setProjectName] = useState<string | null>(null)
 
+  const closeContactModal = () => setOpen(false)
+
   const isHidden = pathname.startsWith('/admin')
   const isProjectPage = !['/', '/du-an'].includes(pathname) && !pathname.startsWith('/admin') && !pathname.startsWith('/api')
 
@@ -212,7 +214,7 @@ export default function FloatingContact() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
+              onClick={closeContactModal}
               className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
             />
 
@@ -232,8 +234,8 @@ export default function FloatingContact() {
                 <div className="absolute -bottom-6 -left-2 w-16 h-16 bg-white/10 rounded-full" />
 
                 <button
-                  onClick={() => setOpen(false)}
-                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors"
+                  onClick={closeContactModal}
+                  className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/25"
                   aria-label="Đóng"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -241,7 +243,7 @@ export default function FloatingContact() {
                   </svg>
                 </button>
 
-                <div className="flex items-center gap-3 relative">
+                <div className="relative flex items-center gap-3 pr-10">
                   <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
