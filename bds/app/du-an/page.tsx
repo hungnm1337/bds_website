@@ -49,12 +49,12 @@ export default async function ProjectsPage() {
                   href={`/${project.slug}`}
                   className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                 >
-                  <div className="relative h-60 overflow-hidden">
+                  <div className="relative h-60 overflow-hidden bg-gray-100">
                     <Image
                       src={project.main_image_url}
                       alt={project.name}
                       fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="object-contain transition-transform duration-500 md:object-cover md:group-hover:scale-110"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
