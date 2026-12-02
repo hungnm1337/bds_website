@@ -1,19 +1,16 @@
-import prisma from '@/lib/prisma'
 import Hero from '@/components/Hero'
 import ProjectsSection from '@/components/ProjectsSection'
 import ContactForm from '@/components/ContactForm'
 import StatsSection from '@/components/StatsSection'
 import { portfolioData } from '@/lib/constants'
+import { getFeaturedProjects } from '@/lib/projects'
 
 export const dynamic = 'force-dynamic'
 
 export default async function Home() {
   const agent = portfolioData.agent
 
-  const projects = await prisma.project.findMany({
-    orderBy: { id: 'desc' },
-    take: 6
-  })
+  const projects = await getFeaturedProjects()
 
   return (
     <>

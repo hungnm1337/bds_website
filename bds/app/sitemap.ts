@@ -1,16 +1,13 @@
 import { MetadataRoute } from 'next'
-import prisma from '@/lib/prisma'
+import { getSitemapProjects } from '@/lib/projects'
+
+export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.daidocdt.com'
 
   // Fetch all projects to generate dynamic routes
-  const projects = await prisma.project.findMany({
-    select: {
-      slug: true,
-      created_at: true,
-    },
-  })
+  const projects = await getSitemapProjects()
 
   const projectUrls = projects.map((project) => ({
     url: `${baseUrl}/${project.slug}`,

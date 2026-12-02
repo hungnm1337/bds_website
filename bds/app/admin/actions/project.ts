@@ -3,8 +3,9 @@
 import prisma from '@/lib/prisma'
 import { verifySession } from '@/lib/auth'
 import { redirect } from 'next/navigation'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, updateTag } from 'next/cache'
 import { uploadToCloudinary, deleteFromCloudinary } from '@/lib/cloudinary'
+import { PUBLIC_PROJECTS_CACHE_TAG } from '@/lib/projects'
 
 function generateSlug(text: string) {
   return text.toString().toLowerCase()
@@ -72,6 +73,7 @@ export async function createProject(formData: FormData) {
     }
   }
 
+  updateTag(PUBLIC_PROJECTS_CACHE_TAG)
   revalidatePath('/admin/projects')
   redirect('/admin/projects')
 }
@@ -108,6 +110,7 @@ export async function updateProject(id: number, formData: FormData) {
     }
   }
 
+  updateTag(PUBLIC_PROJECTS_CACHE_TAG)
   revalidatePath('/admin/projects')
   revalidatePath(`/admin/projects/${id}/edit`)
   redirect('/admin/projects')
@@ -116,6 +119,7 @@ export async function updateProject(id: number, formData: FormData) {
 export async function deleteProject(id: number) {
   await requireAuth()
   await prisma.project.delete({ where: { id } })
+  updateTag(PUBLIC_PROJECTS_CACHE_TAG)
   revalidatePath('/admin/projects')
 }
 

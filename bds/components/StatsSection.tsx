@@ -1,7 +1,16 @@
 'use client'
 
-import { animate, motion, useInView, useReducedMotion } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform
+} from 'framer-motion'
+import { useEffect, useRef } from 'react'
+
+const countFormatter = new Intl.NumberFormat('vi-VN')
 
 interface Stat {
   label: string
@@ -17,26 +26,28 @@ function CountUp({ value, suffix }: Pick<Stat, 'value' | 'suffix'>) {
   const ref = useRef<HTMLSpanElement>(null)
   const isInView = useInView(ref, { once: true, amount: 0.6 })
   const prefersReducedMotion = useReducedMotion()
-  const [count, setCount] = useState(0)
+  const count = useMotionValue(0)
+  const formattedCount = useTransform(
+    count,
+    (latest) => `${countFormatter.format(Math.floor(latest))}${suffix}`
+  )
 
   useEffect(() => {
     if (!isInView) return
 
-    const controls = animate(0, value, {
+    const controls = animate(count, value, {
       duration: prefersReducedMotion ? 0 : 1.8,
       ease: 'easeOut',
-      onUpdate: (latest) => setCount(Math.floor(latest)),
-      onComplete: () => setCount(value)
+      onComplete: () => count.set(value)
     })
 
     return () => controls.stop()
-  }, [isInView, prefersReducedMotion, value])
+  }, [count, isInView, prefersReducedMotion, value])
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {new Intl.NumberFormat('vi-VN').format(count)}
-      {suffix}
-    </span>
+    <motion.span ref={ref} className="tabular-nums">
+      {formattedCount}
+    </motion.span>
   )
 }
 

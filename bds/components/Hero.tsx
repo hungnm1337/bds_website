@@ -22,7 +22,7 @@ export default function Hero({ agent }: HeroProps) {
           alt=""
           fill
           sizes="100vw"
-          priority
+          preload
           className="scale-105 object-cover blur-[3px]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#071827]/90 via-[#071827]/75 to-[#071827]/60" />
@@ -79,8 +79,8 @@ export default function Hero({ agent }: HeroProps) {
               src={agent.image}
               alt={agent.name}
               fill
+              sizes="(min-width: 1024px) 320px, 220px"
               className="object-cover"
-              priority
             />
           </motion.div>
           

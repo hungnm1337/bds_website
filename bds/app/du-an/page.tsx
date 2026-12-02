@@ -1,7 +1,7 @@
-import prisma from '@/lib/prisma'
 import Image from 'next/image'
 import Link from 'next/link'
 import { portfolioData } from '@/lib/constants'
+import { getAllProjects } from '@/lib/projects'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,9 +11,7 @@ export const metadata = {
 }
 
 export default async function ProjectsPage() {
-  const projects = await prisma.project.findMany({
-    orderBy: { id: 'desc' },
-  })
+  const projects = await getAllProjects()
 
   return (
     <main className="min-h-screen bg-gray-50">
