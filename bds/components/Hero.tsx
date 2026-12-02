@@ -27,7 +27,7 @@ export default function Hero({ agent }: HeroProps) {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 backdrop-blur-md [mask-image:linear-gradient(to_bottom,transparent_0%,black_45%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_45%)]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#071827]/15 to-[#071827]/75"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#071827]/90 via-[#071827]/75 to-[#071827]/60" />
       </div>
