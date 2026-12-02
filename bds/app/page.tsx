@@ -2,6 +2,7 @@ import prisma from '@/lib/prisma'
 import Hero from '@/components/Hero'
 import ProjectsSection from '@/components/ProjectsSection'
 import ContactForm from '@/components/ContactForm'
+import StatsSection from '@/components/StatsSection'
 import { portfolioData } from '@/lib/constants'
 
 export const dynamic = 'force-dynamic'
@@ -19,24 +20,18 @@ export default async function Home() {
       <main className="min-h-screen">
         <Hero agent={agent} />
 
-        {/* Stats */}
-        <section className="py-20 bg-white">
-          <div className="container mx-auto px-6">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { label: 'Kinh nghiệm', value: agent.experience + '+ Năm' },
-                { label: 'Dự án tư vấn', value: agent.projectCount + '+' },
-                { label: 'Khách hàng', value: agent.clientCount + '+' },
-                { label: 'Giá trị GD', value: agent.totalValue }
-              ].map((stat, i) => (
-                <div key={i} className="text-center p-8 rounded-2xl bg-gray-50 border border-gray-100">
-                  <h3 className="text-3xl font-bold text-[#0F4C81] mb-2">{stat.value}</h3>
-                  <p className="text-gray-600 font-medium">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <StatsSection
+          stats={[
+            { label: 'Năm kinh nghiệm', value: agent.experience, suffix: '+ năm' },
+            { label: 'Dự án tư vấn', value: agent.projectCount, suffix: '+' },
+            { label: 'Khách hàng đồng hành', value: agent.clientCount, suffix: '+' },
+            {
+              label: 'Giá trị giao dịch',
+              value: Number.parseInt(agent.totalValue, 10),
+              suffix: agent.totalValue.replace(/^\d+/, '')
+            }
+          ]}
+        />
 
         <ProjectsSection projects={projects} />
 

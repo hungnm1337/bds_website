@@ -15,10 +15,17 @@ interface HeroProps {
 
 export default function Hero({ agent }: HeroProps) {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white pt-24">
-      {/* Background patterns */}
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#071827] pt-24">
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-[#0F4C81]/5" />
+        <Image
+          src="/hero-background.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          className="scale-105 object-cover blur-[3px]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#071827]/90 via-[#071827]/75 to-[#071827]/60" />
       </div>
 
       <div className="container mx-auto px-6 relative z-10 flex flex-col lg:flex-row items-center gap-12">
@@ -28,13 +35,13 @@ export default function Hero({ agent }: HeroProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-[#0F4C81] font-semibold tracking-wider uppercase mb-4">
+            <h2 className="mb-4 font-semibold uppercase tracking-wider text-white/85">
               {agent.title}
             </h2>
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            <h1 className="mb-6 text-4xl font-bold text-white lg:text-5xl">
               {agent.name}
             </h1>
-            <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto lg:mx-0 whitespace-pre-line">
+            <p className="mx-auto mb-10 max-w-2xl whitespace-pre-line text-xl leading-relaxed text-white/90 lg:mx-0">
               {agent.bio}
             </p>
 
@@ -43,7 +50,7 @@ export default function Hero({ agent }: HeroProps) {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-[#0F4C81] text-white rounded-lg font-medium shadow-xl hover:bg-[#0d416e] transition-colors"
+                  className="rounded-lg bg-white px-8 py-4 font-medium text-[#0F4C81] shadow-xl transition-colors hover:bg-blue-50"
                 >
                   Xem dự án
                 </motion.button>
@@ -52,7 +59,7 @@ export default function Hero({ agent }: HeroProps) {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-white text-[#0F4C81] border-2 border-[#0F4C81] rounded-lg font-medium transition-all"
+                  className="rounded-lg border border-white/70 bg-white/10 px-8 py-4 font-medium text-white transition-all hover:bg-white/20"
                 >
                   Nhận tư vấn miễn phí
                 </motion.button>
@@ -82,10 +89,10 @@ export default function Hero({ agent }: HeroProps) {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-lg border border-gray-100 hidden lg:block"
+            className="absolute -bottom-6 -right-6 hidden rounded-xl border border-white/20 bg-[#071827]/80 p-6 shadow-lg backdrop-blur-md lg:block"
           >
-            <p className="text-[#0F4C81] font-bold text-2xl">8+ Năm</p>
-            <p className="text-gray-500 text-sm">Kinh nghiệm thực chiến</p>
+            <p className="text-2xl font-bold text-white">8+ Năm</p>
+            <p className="text-sm text-white/75">Kinh nghiệm thực chiến</p>
           </motion.div>
         </div>
       </div>
