@@ -1,7 +1,7 @@
 import prisma from '@/lib/prisma'
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import GallerySlider from '@/components/GallerySlider'
+import ProjectHero from '@/components/ProjectHero'
 import { Metadata } from 'next'
 
 const BASE_URL = 'https://www.daidocdt.com'
@@ -114,23 +114,11 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(realEstateSchema) }}
       />
-      {/* Hero Project — chừa 5rem cho header fixed, ảnh phủ phần viewport còn lại */}
-      <div className="relative mt-20 h-[calc(100svh-5rem)] w-full">
-        <Image
-          src={project.main_image_url}
-          alt={project.name}
-          fill
-          sizes="100vw"
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/40 flex items-end">
-          <div className="container mx-auto px-6 py-12 text-white">
-            <h1 className="text-4xl lg:text-6xl font-bold">{project.name}</h1>
-            <p className="text-xl mt-4 opacity-90">{project.address}</p>
-          </div>
-        </div>
-      </div>
+      <ProjectHero
+        imageUrl={project.main_image_url}
+        projectName={project.name}
+        address={project.address}
+      />
 
       <div className="container mx-auto px-6 py-16">
         <div className="max-w-4xl mx-auto space-y-10">

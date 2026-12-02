@@ -52,7 +52,7 @@ export default async function ProjectsPage() {
                       src={project.main_image_url}
                       alt={project.name}
                       fill
-                      className="object-contain"
+                      className="object-contain transition-transform duration-500 md:object-cover md:group-hover:scale-110"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
